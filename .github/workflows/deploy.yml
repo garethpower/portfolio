@@ -47,6 +47,7 @@ jobs:
             --scheme https --scheme http
             --max-retries 3
             --accept '100..=103,200..=299,429'
+            --root-dir "${{ github.workspace }}/static"
             './docs/**/*.md' './docs/**/*.mdx' './src/**/*.js'
           fail: true
 
