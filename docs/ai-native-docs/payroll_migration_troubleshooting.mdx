@@ -1,0 +1,303 @@
+---
+title: 'Troubleshoot Payroll Migration'
+sidebar_label: 'Troubleshooting: Payroll Migration'
+sidebar_position: 10
+---
+
+# Troubleshooting payroll migration
+
+Use this guide if a payroll migration from TPay Lite to TPay Pro reports an error or warning, or if data looks wrong or missing after migration.
+
+The migration utility lists its errors and warnings in its review log, which you can see on the left side of the screen after the migration process has either completed or failed.
+
+## Before you start
+
+Most migration problems come from a payroll that was not ready for migration. Before you migrate, check every payroll item below.
+
+| Check | Done? |
+| --- | --- |
+| You have the latest version of TPay Lite installed. If you are on an older TPay version, you see the **Upgrade Now** button in the top right. | |
+| You have the latest version of TPay Pro installed. If you are on an older TPay version, you see the **Upgrade Now** button in the top right. | |
+| At least one valid payroll is running in TPay Lite. | |
+| The TPay Lite payrolls have no outstanding problems. | |
+| You've backed up the TPay Lite payrolls you want to migrate. | |
+
+
+If you are merging a set of TPay Lite payrolls into a single TPay Pro payroll, the TPay Lite payrolls must also:
+
+- be in the same folder
+- have the same tax year
+- have the same pay frequency
+- have the same tax registration number
+- be on the same pay period
+- have no saved timesheets in their current pay period
+
+:::caution
+
+If the destination TPay Pro payroll already exists, the migration overwrites its data. Check that you've chosen the right destination payroll before you proceed with an overwrite.
+
+:::
+
+## What a migration includes
+
+The migration copies these details into TPay Pro:
+
+- Company and payroll details, including pay frequency, current pay period and payroll status
+- Payments and deductions
+- CC124
+- Employee details, including each employee's payments and deductions
+- CSO history
+- Rounding balances
+
+## Data missing after migration
+
+### Settings that are never migrated
+
+**Symptom:** After migration, some settings from TPay Lite are missing in TPay Pro.
+
+**Cause:** The migration doesn't copy certain items by design. You set up these items by hand in TPay Pro.
+
+| Missing item | What to do in TPay Pro |
+| --- | --- |
+| Nominal data | Re-create your nominal settings. |
+| Cost codes and departments | Re-create the employee cost codes and departments. |
+| Payroll calendar | Set up a new payroll calendar. |
+| Payroll year end data | Employee P35s are included in the migration. This is all that's required until the next Payroll Year End. |
+| Employee rounding limits | None. TPay Pro has no matching setting. The migration does copy rounding balances. |
+
+### Payments or deductions missing
+
+**Symptom:** You merged TPay Lite payrolls, and a payment or deduction is missing in TPay Pro.
+
+**Cause:** When you migrate more than one payroll together, the migration ignores a payment or deduction if:
+
+- it has no name, or
+- it matches one that the migration has already found in the set of payrolls.
+
+The migration treats an item as a match if any of these details match:
+
+- The name. Case doesn't matter, so `Bonus` matches `BONUS`.
+- For hourly payments: Type, Rate, Factor, Taxable, PRSIable or Pens.
+- For allowance payments: Type, Taxable, PRSIable, Pens or Hol'able.
+- For deductions: Type, Pension, AVC or Balance.
+
+**Diagnosis:**
+
+1. In TPay Lite, find the missing item and check that it has a name.
+2. Look for another payment or deduction in any of the merged payrolls with the same name or with settings that match, as listed above.
+
+**Resolution options:**
+
+- If the item has no name, the migration ignored it. Name it in TPay Lite and migrate again, or create it in TPay Pro.
+- If it matched another item, check whether the item the migration copied covers both. If not, create the missing item in TPay Pro.
+
+**Verification:** Run the checks in [Check the migrated payroll](#check-the-migrated-payroll), especially the payments and deductions check.
+
+### Employees missing
+
+**Symptom:** Some employees from TPay Lite aren't in TPay Pro.
+
+**Cause:** The employee file in TPay Lite is invalid or has missing mandatory information. 
+
+**Quick checks:**
+
+1. Look in the review log for the employee file errors in [Employee file locked](#employee-file-locked). They mean the migration couldn't write employee data, so it's incomplete.
+2. Look for the warning `An attempt to locate TPay Pro ID for employee X in payroll Y failed...`, described in [Employee ID not found](#employee-id-not-found).
+
+### Values cut short or links left blank
+
+**Symptom:** A number, date or pension link in TPay Pro differs from TPay Lite.
+
+**Cause:** The review log has a warning about a value that was too large, or a pension item it couldn't copy. See [Value too large](#value-too-large) and [Pension warnings](#pension-warnings).
+
+## Migration errors
+
+Errors mean the migration failed or is incomplete. Fix the cause in TPay Lite, then migrate again into the same TPay Pro payroll.
+
+### Payrolls can't be merged
+
+**Messages:**
+
+- `The TPay Lite payrolls (A) and (B) are not compatible to be merged.`
+- `The collection of TPay Lite payrolls provided can not be merged. Check payroll attributes.`
+
+The second message often follows the first.
+
+**Cause:** Payrolls A and B differ in at least one of these:
+
+- pay frequency
+- pay period
+- tax registration number
+- tax year
+
+**Diagnosis:** In TPay Lite, compare these four details on payrolls A and B. Also check the other conditions in [Before you start](#before-you-start).
+
+**Resolution:** Confirm that the payrolls must be merged. If so, make them compatible by reconciling the payroll details causing the incompatibility. If not, migrate each payroll separately.
+
+**Verification:** Migrate again. Neither message appears in the review log.
+
+### Employee file locked
+
+**Messages:**
+
+- `Operation: Open: table locked on table:EMPLMAST reported (50)'file is locked'.`
+- `Cannot write employee data. Conversion will be incomplete.`
+
+The second message follows the first.
+
+**Cause:** The migration can't open the Employee Details file in the TPay Pro payroll, so employee data isn't migrated.
+
+**Quick checks:**
+
+1. Check that the Employee Details option isn't open in TPay Pro.
+2. Check that `Emplmast.dbf` and `Emplmast.cdx` exist in the TPay Pro payroll folder, located in the Payrolls/[payroll_name] folder at the TPay Pro installation location.
+
+**Resolution:** Close Employee Details in TPay Pro, then migrate again.
+
+**Verification:** Neither message appears in the review log, and all employees are in TPay Pro. See [Check the migrated payroll](#check-the-migrated-payroll).
+
+### TPay Pro payroll database errors
+
+**Messages:**
+
+- `The TPay Pro database access has reported an error. Details: CBW Layer reports: Error Opening WEEKLY\PAYELMS`
+- `Internal error. The expected index X not found for table Y. Will try use default index. Duplicates may occur.`
+- `Internal error. The commit append operation returned error X on table Y.`
+- `Internal error. Attempt to re-open database table. Table ID is X.`
+- `Internal error. Attempt to close a table that was not open. Table ID X.`
+- `Not all data in the TPay Pro payroll could be cleared. Some data may be inconsistent, please check your database.`
+
+In these messages, X and Y are the names of the index, error or table involved.
+
+**Cause:** A problem exists in the TPay Pro payroll database. In the first example, the migration can't open the payments file (`PAYELMS`).
+
+**Quick checks:**
+
+1. Close every option that's open in the TPay Pro payroll. This matters especially for `Attempt to re-open database table`.
+2. Check that the TPay Pro payroll is valid by clicking **View Control Summary** on the payroll desktop's process map and ensuring that the summary shows no warnings.
+
+**Resolution:** Fix the TPay Pro payroll, then migrate again.
+
+**Verification:** None of these messages appear in the review log. Run the checks in [Check the migrated payroll](#check-the-migrated-payroll).
+
+### Duplicate name
+
+**Message:** `An attempt to generate a unique name for X failed. The new name Y is a duplicate.`
+
+**Cause:** The migration tried to create a new name, for example for a payment, but the name already exists in the TPay Pro database.
+
+**Quick checks:** Check that the TPay Lite payrolls and the TPay Pro payroll are valid.
+
+**Resolution:** NEEDS_HUMAN: To fix a duplicate name, rename the item in TPay Lite.
+
+**Verification:** Migrate again. The message doesn't appear in the review log.
+
+### Unexpected exception
+
+**Message:** `Internal error. Unexpected exception reported by...`
+
+Details of the exception follow the message.
+
+**Resolution:** To open the Support Homepage, select the **Help - System Information** menu option. Use the form to give Support the full message and details from the review log. They'll tell you what to do next. 
+
+## Migration warnings
+
+Warnings don't stop the migration, but some data may need checking or correcting in TPay Pro.
+
+### No nominated payroll
+
+**Message:** `No TPay Lite payroll was defined as primary. The first payroll (A) was used by default.`
+
+**Cause:** You merged payrolls without explicitly choosing one as the nominated payroll. The nominated payroll supplies details such as the payroll address, tax registration number and contact details. The migration used the first payroll you selected, payroll A.
+
+**Resolution:** If payroll A has the right details, do nothing. Otherwise correct them in TPay Pro, or migrate again and choose the right **Nominated Payroll**.
+
+**Verification:** Check that the company details in TPay Pro are correct.
+
+### Bank code too short
+
+**Message (example):** `payroll(A) >>> Employee(1) >>> iMPEmployee->bank_code: The expected bank code length is 6, the Bank Code input was 90095 with length 5.`
+
+**Cause:** In payroll A, employee 1 has a 5-character bank code. Bank codes should have 6 characters.
+
+**Resolution:** In TPay Pro, open the employee named in the message and correct their bank code.
+
+**Verification:** The employee's bank code has 6 characters and matches their bank's details.
+
+### Pension warnings
+
+**Messages:**
+
+- `Pension >>> pMPPension->last_issue: The date (4) has no century part. It was interpreted as (1904)`
+- `The pension link ID X within the valid range. Item has been ignored.`
+- `Pension item with TPay Lite ID X does not exist. This link will be blank in TPay Pro.`
+- `Unique Pension code not found. X is not unique. Duplicates may occur.`
+
+**Causes:**
+
+| Message | Cause |
+| --- | --- |
+| `The date (4) has no century part` | The last issue date for a pension is wrong. |
+| `The pension link ID X is not within the valid range` | The TPay Lite pension file has a pension ID that isn't valid, so that pension wasn't migrated. |
+| `Pension item with TPay Lite ID X does not exist` | A pension item in the TPay Lite pension file is incomplete. Its link is blank in TPay Pro. |
+| `Unique Pension code not found` | A pension code isn't unique, so duplicates may occur. |
+
+**Diagnosis:** Check the pension file in TPay Pro. If details are missing, check the pension file in TPay Lite.
+
+**Resolution:**
+
+1. If the TPay Lite pension file is wrong, correct it.
+2. Migrate again.
+
+**Verification:** The pension file in TPay Pro matches the pension file in TPay Lite, and no pension warnings appear in the review log.
+
+### Tax years differ
+
+**Message:** `The TPay Pro payroll has tax year A and TPay Lite payroll has tax year B. They should be the same.`
+
+**Cause:** The nominated TPay Lite payroll and the destination TPay Pro payroll have different tax years.
+
+**Resolution:** Choose a destination payroll that belongs to the correct tax year.
+
+**Verification:** Migrate again. The message doesn't appear in the review log.
+
+### CC124/P30 differences
+
+**Messages:**
+
+- `CC124/P30 for payroll(B): The payment date (X) differs from nominated payroll date of (Y)`
+- `CC124/P30 for payroll(B): The receipt number (X) differs from nominated receipt number of (Y)`
+- `CC124/P30 for payroll(B): The receipt date (X) differs from nominated payroll date of (Y)`
+
+B is the payroll ID, X is the value in payroll B and Y is the value in the nominated payroll.
+
+**Cause:** You merged payrolls, and a payment date, receipt number or receipt date on the CC124 for payroll B differs from that of the nominated payroll.
+
+**Resolution:** In TPay Pro, check that the dates and receipt numbers on the CC124 are correct, and fix any that aren't.
+
+**Verification:** The P30/CC124 values in TPay Pro match those in TPay Lite.
+
+### Employee ID not found
+
+**Message:** `An attempt to locate TPay Pro ID for employee X in payroll Y failed...`
+
+**Cause:** The migration couldn't find a TPay Pro ID for employee number X in payroll Y. Details of what happened follow the message.
+
+**Resolution:** Add the employee record and all necessary details in TPay Pro's payroll Y.
+
+**Verification:** Check that employee X is in TPay Pro and that their details match TPay Lite.
+
+## Check the migrated payroll
+
+After every migration, and after every fix, check the migrated payroll.
+
+| Check | Done? |
+| --- | --- |
+| The company details are correct in TPay Pro. | |
+| The payments and deductions are correct. | |
+| All relevant employees are in TPay Pro. | |
+| The P30/CC124 values in TPay Pro match those in TPay Lite. | |
+| An employee chosen at random has the same details in both products. | |
+| You've processed the next pay period in both products, and the Control Summary and Gross-to-Nett reports are identical. | |
+
+If a check fails, see [Data missing after migration](#data-missing-after-migration), or look in the review log for errors and warnings.

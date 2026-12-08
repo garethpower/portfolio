@@ -1,0 +1,8 @@
+{
+  "label": "AI-Native Docs",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "The documents in this section were generated using an AI-native workflow involving Claude Code rules and skills. I begin the process by writing a job brief that describes the desired output and lists the sources in order of precedence. I then tell Claude Code to read the job brief and sources, identify the information relevant to the writing job and any gaps or contradictions in the source material, and summarise what it intends to do. After I have reviewed the summary and given approval to proceed, Claude executes the writing job, using the rules and an appropriate skill to write or update the relevant document. I review and edit the AI output for voice and style, correcting any errors and filling any information gaps."
+  }
+}

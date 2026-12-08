@@ -22,3 +22,6 @@ yarn-error.log*
 # Vale packages (downloaded by `vale sync`)
 /.github/styles/*
 !/.github/styles/config/
+
+# Local MCP server config (may contain tokens)
+.mcp.json
