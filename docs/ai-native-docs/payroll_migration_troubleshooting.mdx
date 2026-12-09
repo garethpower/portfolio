@@ -23,14 +23,12 @@ Most migration problems come from a payroll that was not ready for migration. Be
 | You've backed up the TPay Lite payrolls you want to migrate. | |
 
 
-If you are merging a set of TPay Lite payrolls into a single TPay Pro payroll, the TPay Lite payrolls must also:
+If you are merging a set of TPay Lite payrolls into a single TPay Pro payroll, make sure that the TPay Lite payrolls are set up as follows:
 
-- be in the same folder
-- have the same tax year
-- have the same pay frequency
-- have the same tax registration number
-- be on the same pay period
-- have no saved timesheets in their current pay period
+- They are in the same folder.
+- They have the same tax year, pay frequency, and tax registration number.
+- They are on the same pay period.
+- None of them have saved timesheets in their current pay period.
 
 :::caution
 
@@ -69,17 +67,19 @@ The migration copies these details into TPay Pro:
 
 **Symptom:** You merged TPay Lite payrolls, and a payment or deduction is missing in TPay Pro.
 
-**Cause:** When you migrate more than one payroll together, the migration ignores a payment or deduction if:
+**Cause:** When you migrate more than one payroll together, the migration ignores a payment or deduction in either of the following cases:
 
-- it has no name, or
-- it matches one that the migration has already found in the set of payrolls.
+- The payment or deduction has no name.
+- The payment or deduction matches one that the migration has already found in the set of payrolls.
 
-The migration treats an item as a match if any of these details match:
+The migration treats an item as a match if any of the following details match:
 
-- The name. Case doesn't matter, so `Bonus` matches `BONUS`.
-- For hourly payments: Type, Rate, Factor, Taxable, PRSIable or Pens.
-- For allowance payments: Type, Taxable, PRSIable, Pens or Hol'able.
-- For deductions: Type, Pension, AVC or Balance.
+- The names match. Case doesn't matter, so `Bonus` matches `BONUS`.
+- For hourly payments, the Type, Rate, Factor, Taxable, PRSIable and Pens settings match.
+- For allowance payments, the Type, Taxable, PRSIable, Pens and Hol'able settings match.
+- For deductions, the Type, Pension, AVC and Balance settings match.
+
+**NEEDS_HUMAN:** Confirm whether all the listed settings must match for an item to count as a match, or only one of them.
 
 **Diagnosis:**
 
@@ -123,12 +123,12 @@ Errors mean the migration failed or is incomplete. Fix the cause in TPay Lite, t
 
 The second message often follows the first.
 
-**Cause:** Payrolls A and B differ in at least one of these:
+**Cause:** Payrolls A and B have at least one of the following details that don't match:
 
-- pay frequency
-- pay period
-- tax registration number
-- tax year
+- Pay frequency
+- Pay period
+- Tax registration number
+- Tax year
 
 **Diagnosis:** In TPay Lite, compare these four details on payrolls A and B. Also check the other conditions in [Before you start](#before-you-start).
 

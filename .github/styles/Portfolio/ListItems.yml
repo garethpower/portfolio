@@ -1,0 +1,9 @@
+# Flags list items that read as the end of a sentence begun in the
+# list's introduction. Such lists don't translate well. See AGENTS.md.
+extends: existence
+message: "List item '%s' looks like part of a sentence the introduction started. Make the introduction a complete sentence, and make each item stand alone."
+level: warning
+scope: list
+nonword: true
+raw:
+  - '(?m)^[a-z][^\n]*|[^\n]*, (?:or|and)$'

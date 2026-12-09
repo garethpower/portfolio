@@ -36,6 +36,11 @@ Vale enforces the Microsoft style guide and write-good rules (`.vale.ini`).
 - Prefer active voice, plain words and short sentences.
 - `Microsoft.Contractions` is a warning, not an error.
 - Add product names and accepted jargon to `.github/styles/config/vocabularies/Portfolio/accept.txt`, not inline Vale comments. Entries are regexes, so `(?i)` makes one case-insensitive.
+- Introduce every list with a complete sentence that makes sense without the list. Don't start a sentence in the introduction and finish it in the list items, because that structure doesn't translate well into some languages.
+  - Bad: "The payrolls must also:" followed by "- be in the same folder".
+  - Good: "Make sure that the payrolls are set up as follows:" followed by "- They are in the same folder."
+- Make each list item stand alone. Use a complete sentence, or a noun phrase in a list of things, such as the items a migration copies.
+- The Vale rule `Portfolio.ListItems` flags list items that start with a lowercase letter or end in ", or" or ", and". It can't judge whether an introduction is complete, so check that yourself.
 
 ## Content rules
 
