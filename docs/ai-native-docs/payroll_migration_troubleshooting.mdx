@@ -72,14 +72,12 @@ The migration copies these details into TPay Pro:
 - The payment or deduction has no name.
 - The payment or deduction matches one that the migration has already found in the set of payrolls.
 
-The migration treats an item as a match if any of the following details match:
+The migration treats an item as a match if all of the following details match:
 
 - The names match. Case doesn't matter, so `Bonus` matches `BONUS`.
 - For hourly payments, the Type, Rate, Factor, Taxable, PRSIable and Pens settings match.
 - For allowance payments, the Type, Taxable, PRSIable, Pens and Hol'able settings match.
 - For deductions, the Type, Pension, AVC and Balance settings match.
-
-**NEEDS_HUMAN:** Confirm whether all the listed settings must match for an item to count as a match, or only one of them.
 
 **Diagnosis:**
 
@@ -188,7 +186,7 @@ In these messages, X and Y are the names of the index, error or table involved.
 
 **Quick checks:** Check that the TPay Lite payrolls and the TPay Pro payroll are valid.
 
-**Resolution:** NEEDS_HUMAN: To fix a duplicate name, rename the item in TPay Lite.
+**Resolution:** To fix a duplicate name, rename the item in TPay Lite.
 
 **Verification:** Migrate again. The message doesn't appear in the review log.
 
